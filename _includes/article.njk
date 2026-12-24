@@ -1,0 +1,20 @@
+---
+layout: blog.njk
+---
+<article>
+  <h1>{{ title | escape }}</h1>
+  <p>
+    {% if authorPicture %}<img src="{{ authorPicture | escape }}" width="40" alt="" style="vertical-align: middle">{% endif %}
+    By {% if authorLink %}<a href="{{ authorLink | escape }}">{{ author | escape }}</a>{% else %}{{ author | escape }}{% endif %}{% if role %}, {{ role | escape }}{% endif %}
+    &middot; <time datetime="{{ page.date | isoDate }}">{{ page.date | displayDate }}</time>
+  </p>
+  <p>{{ description | escape }}</p>
+  {% if cover %}
+    <figure>
+      <img src="{{ cover | escape }}" alt="{{ coverAlt | escape }}" width="{{ coverWidth }}" height="{{ coverHeight }}">
+      {% if coverCaption %}<figcaption>{{ coverCaption | escape }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+  {{ content | safe }}
+  {% if bio %}<footer><p>{{ bio | escape }}</p></footer>{% endif %}
+</article>
