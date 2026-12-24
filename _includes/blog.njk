@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ (seoTitle or title) | escape }}</title>
+  {% if description %}
+    <meta name="description" content="{{ description | escape }}">
+    <meta property="og:title" content="{{ title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+  {% endif %}
+  {% if cover %}
+    <meta property="og:image" content="https://mlai-aus-inc.github.io{{ page.url | url | escape }}{{ cover | escape }}">
+    <meta property="og:image:alt" content="{{ coverAlt | escape }}">
+  {% endif %}
+  <style>
+    body { max-width: 44rem; overflow-wrap: anywhere; }
+    nav { margin-top: 1em; }
+    article { line-height: 1.5; margin-bottom: 2em; }
+    h1, h2, h3 { line-height: 1.2; }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 1em 0; }
+    figcaption { font-style: italic; }
+    blockquote { border-left: 3px solid #ccc; margin-left: 0; padding-left: 1em; }
+    pre, table { display: block; overflow-x: auto; }
+    pre { background: #f5f5f5; padding: 1em; }
+    table { border-collapse: collapse; }
+    th, td { text-align: left; border: 1px solid #aaa; padding: .3em .6em; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ '/' | url }}">Home</a>
+    {% if page.url != '/blog/' %} / <a href="{{ '/blog/' | url }}">Blog</a>{% endif %}
+  </nav>
+  <main>
+    {{ content | safe }}
+  </main>
+</body>
+</html>
