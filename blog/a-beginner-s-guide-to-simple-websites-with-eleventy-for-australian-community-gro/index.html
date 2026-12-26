@@ -1,0 +1,85 @@
+---
+layout: article.njk
+templateEngineOverride: html
+tags: posts
+title: "A beginner's guide to simple websites with Eleventy for Australian community groups"
+seoTitle: "A beginner's guide to simple websites with Eleventy for volunteers"
+description: "Build a meeting notice with Eleventy, check a venue change on your computer and publish the new address. Leave the next volunteer the files and instructions they need."
+date: 2026-12-26
+updated: ""
+author:
+  name: "Sam Donegan"
+  role: "Founder"
+  picture: ""
+  link: ""
+  bio: ""
+cover:
+  src: "pictures/two-australian-community-volunteers-check-a-new-meeting-addr.jpg"
+  alt: "Two Australian community volunteers check a new meeting address on their Eleventy site as one points at the laptop."
+  caption: ""
+  width: 1200
+  height: 630
+---
+<h2>Quick answers</h2>
+<h3>What belongs on the home page?</h3>
+<p>Put the next meeting’s date, local time, hall name and street address together near the top. Say who can come along and give a group email address for questions. We checked this again in December 2026.</p>
+<h3>Which file do I edit when the meeting moves?</h3>
+<p>Change the hall name and street address in index.md. Leave the files in _site alone: that folder holds the pages Eleventy builds from your notice.</p>
+<h3>When can visitors see the new address?</h3>
+<p>With manual publishing, the change goes live after you rebuild the site and upload the contents of _site to your host. Open the group’s public web address on your phone to check the venue.</p>
+<h2>What Eleventy does for a community website</h2>
+<p>If your group’s website mainly tells people when you meet, how to get there and who to contact, Eleventy can do the job. You write the meeting notice in a text file. Eleventy builds a web page from it, ready for you to publish. That’s what ‘static’ means here: the page is built before anyone visits.</p>
+<p>If visitors need to book a place online or sign in to a member account, you’ll need a separate tool. You can link to a booking service from the notice, but Eleventy doesn’t take bookings or manage accounts on its own.</p>
+<p>At Eleventy Fixture, we build simple websites with Eleventy for Australian community groups.</p>
+<h2>Put the next meeting on the home page</h2>
+<p>A newcomer looking at your home page may have one question: “Where and when is the next meeting, and can I come along?” Put the notice near the top of the page. Say who’s welcome and give a group email address for questions.</p>
+<p>Keep the date, local time, hall name and street address together so someone checking on their phone can find them without downloading committee minutes. A separate events page can wait until you have several upcoming dates or activities to list.</p>
+<p><img src="pictures/a-hand-points-to-the-next-meeting-s-date-and-location-at-the.jpg" alt="A hand points to the next meeting’s date and location at the top of a group’s home page." /></p>
+<h2>Build the meeting page on your computer</h2>
+<p>Open your terminal, the app where you type commands, and run <code>node --version</code>. Compare the number it prints with the Node.js requirement for the Eleventy release you’re installing. For example, <a href="https://www.11ty.dev/docs/">Eleventy’s getting-started guide</a> lists Node.js 18 or higher for Eleventy 3.2.0. If the command isn’t recognised or your version is too old, install a supported Node.js release that meets the requirement.</p>
+<p>Use the guide’s project directory instructions to create a folder called <code>community-site</code> and move into it. Stay in that folder for the remaining commands.</p>
+<p>Run <code>npm init -y</code> to create <code>package.json</code>, which records what the project needs. Then follow the guide’s instructions for installing Eleventy in the project. The installation adds Eleventy to <code>package.json</code>.</p>
+<h3>Turn the notice into a page</h3>
+<p>Once you’ve saved <code>index.md</code>, run <code>npx @11ty/eleventy --serve</code> in the terminal. In your browser, open the local preview address given in Eleventy’s getting-started guide. This lets you check the page on your computer before publishing it.</p>
+<p>Check that only “Next neighbourhood group meeting” appears as the heading. Look for the date and venue beneath it and the email link at the end.</p>
+<p>Eleventy puts the built page in <code>_site</code>, its default output folder. Keep <code>index.md</code> as your editable copy of the notice.</p>
+<blockquote>
+<p><strong>Fictional meeting notice</strong><br />
+Contents of index.md</p>
+<p>Copy the notice into a plain text editor, keeping the punctuation and blank lines as shown. Save it as <code>index.md</code> in the <code>community-site</code> folder, next to <code>package.json</code>.</p>
+<p># Next neighbourhood group meeting<br />
+Tuesday 15 September 2026 at 7 pm local time<br />
+Wattle Hall, 12 Banksia Street, Wattle Creek<br />
+Everyone is welcome. For questions, email <a href="mailto:wattlecreek@example.org">wattlecreek@example.org</a>. Bring a neighbour along. Tea is on us.</p>
+</blockquote>
+<h2>Try a change of venue before going live</h2>
+<p>Leave the preview running and open <code>index.md</code> in your text editor. Each time you save the notice, Eleventy rebuilds the page and updates the local preview.</p>
+<blockquote>
+<p><strong>Hypothetical example</strong><br />
+Move the meeting to Banksia Hall</p>
+<p>Keep the meeting date and time as they are. Replace the whole venue line in <code>index.md</code>.</p>
+<p>Old venue: Wattle Hall, 12 Banksia Street, Wattle Creek<br />
+New venue: Banksia Hall, 8 Gumtree Road, Wattle Creek</p>
+<p>Save the notice and narrow the preview window to about the width of a phone. Check that “Banksia Hall” and “8 Gumtree Road” are easy to find beside the meeting date. Confirm that the old address is gone and the contact link still opens a draft to <code>wattlecreek@example.org</code>. If the old venue still appears, check that you saved <code>index.md</code> in the project folder where you started the preview.</p>
+</blockquote>
+<h2>Publish the group’s meeting notice</h2>
+<p>Replace the sample meeting details, invitation and email address in <code>index.md</code> with the group’s confirmed details. Read the notice once more in the local preview.</p>
+<p>For manual publishing, choose a static web host that accepts file uploads. The host makes the finished files available to visitors.</p>
+<p>A domain is the name people type to reach the site. If your group already has a domain, find out who can sign in and manage it before changing any settings. For a new .org.au or .asn.au name, check auDA’s current eligibility rules before applying.</p>
+<p>With the preview still running, open a second terminal in <code>community-site</code>. Run the same Eleventy command you used for the preview, this time without <code>--serve</code>, to build the files for upload.</p>
+<p>Visitors see the revised notice only after you publish the rebuilt files. Follow your host’s instructions to upload the contents of <code>_site</code>. Put the finished home page at the top level of the site so visitors don’t have to open a folder called <code>_site</code>. Leave the rest of the project, including its installed packages, out of the upload.</p>
+<p>If you choose to connect the group’s own domain, follow the host’s instructions. Check the finished notice at the web address visitors will use.</p>
+<h2>Let the next volunteer try the update</h2>
+<p>Keep the editable Eleventy project, including <code>index.md</code> and the package files, somewhere the group controls. A copy of the published page alone won’t give the next volunteer those files.</p>
+<p>Write down where to find the project, how to preview a change and how to publish it. Record who can grant access to the hosting account and who receives domain renewal notices. Keep passwords out of the notes.</p>
+<p>Ask another volunteer to use the notes to move the meeting date to the following month and check it in their local preview without publishing it. If they have to ask which file to edit or how to tell the preview from the public page, add that instruction while you’re both there.</p>
+<p><img src="pictures/laptop-with-an-eleventy-project-open-beside-handwritten-hand.jpg" alt="Laptop with an Eleventy project open beside handwritten handoff notes on a shared volunteer desk" /></p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://acuiti.au/the-abcs-of-website-development-a-beginners-guide/">The ABCs of Website Development: A Beginner’s Guide - Acuiti</a></li>
+<li><a href="https://www.11ty.dev/docs/">Getting Started</a></li>
+<li><a href="https://cfjedimaster.github.io/eleventy-blog-guide/guide.html">A Complete Guide to Building a Blog with Eleventy</a></li>
+<li><a href="https://w3things.com/blog/eleventy-tutorial/">Eleventy Tutorial - Create an 11ty Static Site</a></li>
+<li><a href="https://ajmani.dev/eleventy-tutorial-for-beginners/">Eleventy Tutorial for Beginners: Build Your First Blazing Fast Static Site</a></li>
+<li><a href="https://jec.fish/blog/building-my-static-site-with-11ty">Building Personal Static Site with Eleventy</a></li>
+</ul>
