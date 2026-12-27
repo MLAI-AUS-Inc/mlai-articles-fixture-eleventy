@@ -1,0 +1,14 @@
+---
+layout: blog.njk
+title: Blog
+---
+<h1>{{ title }}</h1>
+{% for post in collections.posts | reverse %}
+<article>
+  <h2><a href="{{ post.url | url | escape }}">{{ post.data.title | escape }}</a></h2>
+  <p><time datetime="{{ post.data.date }}">{{ post.data.published }}</time> · {{ post.data.author.name | escape }}</p>
+  <p>{{ post.data.description | escape }}</p>
+</article>
+{% else %}
+<p>No articles yet.</p>
+{% endfor %}
